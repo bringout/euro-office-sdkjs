@@ -1,3 +1,22 @@
+## bring.out fork
+
+Branch `bringout/9.3.8` is bring.out's fork of Euro-Office sdkjs for Omarchy
+(Wayland) with the Bosnian user first. On top of Euro-Office v9.3.8
+(base commit `a1b8cac5d1bc575a0a28d8628d4bd30757b1e908`) it adds:
+
+- Bosnian spell checking: 5146 (bs-Latn-BA) maps to the bs_BA dictionary
+- Bosnian-first defaults: culture info 5146 bs-Latn-BA and 30746 bs (KM, 1.234,56, dd.mm.yyyy, Bosnian day and month names); text without a language is bs-Latn-BA when the editor runs with `lang=bs`
+- Wayland: typed text keeps the document language (the keyboard layout read through Xwayland is ignored)
+
+It is the source of bring.out's `euro-office-desktopeditors` packages for
+Omarchy. License: AGPL-3.0, as upstream. The Bosnian strings are maintained in bring.out's
+translation memory and exported unchanged: wording is fixed there, not here.
+
+Primary repository: https://git.hodi.ba/hodi-desktop/euro-office-sdkjs,
+mirrored to https://github.com/bringout/euro-office-sdkjs.
+
+---
+
 [![License](https://img.shields.io/badge/License-GNU%20AGPL%20V3-green.svg?style=flat)](https://www.gnu.org/licenses/agpl-3.0.en.html)
 
 # 🧩 Euro-Office JavaScript SDK (SDKJS)
