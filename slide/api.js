@@ -6813,8 +6813,10 @@ background-repeat: no-repeat;\
 
     asc_docs_api.prototype.asc_getKeyboardLanguage = function()
     {
-        if (undefined !== window["asc_current_keyboard_layout"])
-            return window["asc_current_keyboard_layout"];
+        // The desktop host reads window.asc_current_keyboard_layout through xkb_x11
+        // from Xwayland, which never sees a layout switch of a native Wayland client
+        // and always reports the first layout: report unknown, so typed text keeps
+        // the paragraph/style language.
         return -1;
     };
 
