@@ -12876,7 +12876,8 @@ CLang.prototype =
     {
         this.Bidi     = lcid_arSA;
         this.EastAsia = lcid_zhCN;
-        this.Val      = lcid_enUS;
+        // Bosnian first: text without a language is bs-Latn-BA when the editor runs with lang=bs
+        this.Val      = (window.location && /[?&]lang=bs(?![A-Za-z])/i.test(window.location.search)) ? lcid_bsLatnBA : lcid_enUS;
     },
 
     Set_FromObject : function(Lang, isUndefinedToNull)
